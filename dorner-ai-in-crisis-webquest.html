@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI in Crisis — Ethical Algorithms for Disaster Response (WebQuest)</title>
+<meta name="description" content="A STEM WebQuest on designing ethical AI for disaster response with differentiated roles, process steps, curated resources, and a transparent evaluation rubric.">
+<style>
+  :root{
+    --bg:#0e1117; --panel:#121827; --card:#0f172a; --ink:#e6edf3; --muted:#a9b4c2; --accent:#6ea8fe;
+    --ok:#22c55e; --warn:#facc15; --bad:#ef4444; --line:#1f2937; --chip:#1b2336;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0; font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial; background:linear-gradient(180deg,#0b1020, #0b0f17); color:var(--ink)}
+  a{color:var(--accent); text-decoration:none}
+  a:hover{text-decoration:underline}
+  header.hero{position:relative; padding:72px 20px 56px; background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(110,168,254,.18), transparent 60%),
+    radial-gradient(900px 500px at 10% -10%, rgba(34,197,94,.10), transparent 60%),
+    linear-gradient(180deg, #0f172a, #0b1020);
+    border-bottom:1px solid var(--line);
+  }
+  .wrap{max-width:1100px; margin:0 auto; padding:0 20px}
+  .badge{display:inline-flex; gap:.5rem; align-items:center; padding:.35rem .6rem; border:1px solid #2a3652; border-radius:999px; background:var(--chip); color:#cfe2ff; font-size:.85rem}
+  .hero h1{font-size:clamp(1.9rem, 2.4vw + 1rem, 2.8rem); margin:.6rem 0 .4rem}
+  .hero p{color:var(--muted); max-width:52ch; margin:0 0 1rem}
+  .cta{display:flex; gap:.6rem; flex-wrap:wrap; margin-top:1rem}
+  .btn{appearance:none; border:1px solid #2a3652; background:#172033; color:var(--ink);
+       padding:.7rem 1rem; border-radius:.7rem; cursor:pointer; font-weight:600}
+  .btn:hover{background:#1b2740}
+  .btn-accent{background:var(--accent); color:#0b1020; border-color:transparent}
+  .btn-accent:hover{filter:brightness(1.05)}
+  nav.sticky{position:sticky; top:-1px; z-index:30; background:#0b1020cc; backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
+  nav.sticky .tabs{display:flex; gap:.4rem; overflow:auto; padding:10px 0}
+  nav .tab{white-space:nowrap; padding:.55rem .8rem; border:1px solid #25314b; border-radius:.5rem; background:#0d1424; color:#c9d5ea; font-weight:600; cursor:pointer}
+  nav .tab.active{background:#172033; color:#fff; border-color:#334a7b}
+  section{scroll-margin-top:90px; padding:28px 0}
+  h2{font-size:1.6rem; margin:.2rem 0 1rem; color:#dbe7ff}
+  .grid{display:grid; gap:16px}
+  .two{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .three{grid-template-columns:repeat(3,minmax(0,1fr))}
+  @media (max-width:900px){.two,.three{grid-template-columns:1fr}}
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px}
+  .subtle{color:var(--muted)}
+  .kpi{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px}
+  .kpi .chip{background:var(--chip); padding:10px 12px; border:1px solid #25314b; border-radius:10px; font-size:.93rem}
+  /* Role cards */
+  .roles{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px}
+  @media (max-width:1000px){.roles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:600px){.roles{grid-template-columns:1fr}}
+  .role{background:var(--card); border:1px solid #1f2a44; padding:16px; border-radius:14px; position:relative}
+  .role h3{margin:.2rem 0 .3rem; font-size:1.05rem}
+  .role .tag{position:absolute; top:12px; right:12px; font-size:.75rem; background:#0f1a2f; border:1px solid #2b3b5c; padding:4px 8px; border-radius:999px; color:#a4c2ff}
+  .role ul{margin:.4rem 0 0 1rem}
+  /* Process timeline */
+  .timeline{position:relative; margin-left:8px; padding-left:22px; border-left:2px dashed #263149}
+  .step{margin:0 0 16px; padding-left:2px}
+  .step h4{margin:.1rem 0; font-size:1rem}
+  .step small{color:var(--muted)}
+  .check{display:flex; align-items:center; gap:.6rem; margin-top:.5rem}
+  .check input{transform:scale(1.15)}
+  /* Resources */
+  .res-item{display:flex; justify-content:space-between; align-items:flex-start; gap:10px; padding:10px 12px; border:1px solid #22304e; border-radius:12px; background:#0f1628}
+  .res-item p{margin:.2rem 0}
+  .copy{font-size:.85rem}
+  /* Rubric */
+  table{width:100%; border-collapse:separate; border-spacing:0 8px}
+  thead th{color:#dbe7ff; text-align:left; font-size:.9rem}
+  tbody tr{background:#0f172a; border:1px solid #1f2942}
+  tbody td, thead th{padding:10px 12px}
+  tbody tr td:first-child{border-left:1px solid #1f2942; border-top-left-radius:10px; border-bottom-left-radius:10px}
+  tbody tr td:last-child{border-right:1px solid #1f2942; border-top-right-radius:10px; border-bottom-right-radius:10px}
+  .score{width:80px}
+  .total{font-size:1.2rem; font-weight:800}
+  .pill{display:inline-block; padding:.2rem .5rem; border:1px solid #2a3652; border-radius:999px; background:#0f1a2f; color:#cfe2ff; font-size:.78rem}
+  /* Footer */
+  footer{border-top:1px solid var(--line); margin-top:28px; padding:28px 0 80px; color:var(--muted)}
+  /* Print */
+  @media print{
+    nav.sticky, .cta, .copy, .btn, .score{display:none !important}
+    body{background:#fff; color:#000}
+    .card, .role, .res-item{border:1px solid #999 !important}
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">UN Scenario • Inquiry • Differentiated</span>
+    <h1>AI in Crisis: Designing Ethical Algorithms for Disaster Response</h1>
+    <p class="subtle">by Charles Dorner</p>
+    <p>Design a deployable, fair, and privacy-preserving AI system for a real disaster. Your team will balance model performance with ethical safeguards, and defend your design to a mock UN ethics panel.</p>
+    <div class="kpi" style="margin:16px 0 6px">
+      <div class="chip">Level: Grades 11–UG (adaptable)</div>
+      <div class="chip">Teams: 4 roles</div>
+      <div class="chip">Time: ~10 days (5–6 hours)</div>
+      <div class="chip">Products: Dossier • Policy Brief • Briefing</div>
+    </div>
+    <div class="cta">
+      <a class="btn btn-accent" href="#task">Start WebQuest</a>
+      <button class="btn" id="printBtn">Print / Save PDF</button>
+      <button class="btn" id="exportBtn">Export as .zip</button>
+    </div>
+  </div>
+</header>
+
+<nav class="sticky">
+  <div class="wrap">
+    <div class="tabs" id="tabs">
+      <a class="tab active" href="#introduction">Introduction</a>
+      <a class="tab" href="#task">Task</a>
+      <a class="tab" href="#process">Process</a>
+      <a class="tab" href="#resources">Resources</a>
+      <a class="tab" href="#evaluation">Evaluation</a>
+      <a class="tab" href="#conclusion">Conclusion</a>
+      <a class="tab" href="#credits">Credits</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <!-- INTRODUCTION -->
+  <section id="introduction">
+    <h2>Introduction</h2>
+    <div class="card">
+      <p><strong>Driving question:</strong> <em>How can we design an AI disaster‑response system that saves lives without sacrificing equity, privacy, or scientific rigor?</em></p>
+      <p>You’ve been seconded to the <strong>UN AI Disaster Ethics Task Force</strong>. In 10 days, your team proposes a deployable, ethical AI solution for a disaster context you choose (e.g., hurricanes, wildfires, earthquakes, pandemics). You will be judged on scientific soundness <em>and</em> ethical defensibility to affected communities.</p>
+    </div>
+  </section>
+
+  <!-- TASK -->
+  <section id="task">
+    <h2>Task</h2>
+    <div class="grid two">
+      <div class="card">
+        <h3>Deliverables</h3>
+        <ul>
+          <li><strong>Technical Design Dossier</strong> (8–10 slides or 6–8 pages): objective, features & data sources, evaluation (precision/recall, class imbalance), fairness checks, deployment & monitoring plan.</li>
+          <li><strong>Ethics & Policy Brief</strong> (1 page): risks, mitigations (privacy, consent, surveillance limits), affected‑group equity, accountability map.</li>
+          <li><strong>Live Briefing</strong> (3 min + 1 min Q&amp;A): stakeholder‑aware narrative and recommendations.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Success Criteria</h3>
+        <p class="subtle">Your solution should:</p>
+        <ul>
+          <li>Use <em>relevant</em> data with clear provenance & limitations.</li>
+          <li>Demonstrate a fairness strategy (sampling, thresholds, post‑processing).</li>
+          <li>Protect privacy (minimization, access controls, retention policy).</li>
+          <li>Address failure modes and “human‑in‑the‑loop” escalation.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="roles" style="margin-top:12px">
+      <article class="role" data-role="ds">
+        <span class="tag">Data Scientist</span>
+        <h3>Data Scientist</h3>
+        <p class="subtle">Leads model concept and evaluation.</p>
+        <ul>
+          <li>Define objective: classify, rank, or forecast.</li>
+          <li>Select features & sources (satellite, sensors, mobility).</li>
+          <li>Plan evaluation: PR curves, calibration, drift monitoring.</li>
+          <li>Document limits & uncertainty.</li>
+        </ul>
+      </article>
+      <article class="role" data-role="ph">
+        <span class="tag">Public Health</span>
+        <h3>Public Health Advisor</h3>
+        <p class="subtle">Centers human impact & equity.</p>
+        <ul>
+          <li>Map vulnerable populations & access barriers.</li>
+          <li>Define harms of false positives/negatives.</li>
+          <li>Co‑design community feedback mechanisms.</li>
+        </ul>
+      </article>
+      <article class="role" data-role="ethics">
+        <span class="tag">Ethicist</span>
+        <h3>AI Ethicist</h3>
+        <p class="subtle">Leads fairness & rights analysis.</p>
+        <ul>
+          <li>Choose bias metrics & mitigation approach.</li>
+          <li>Privacy plan: minimization, consent, oversight.</li>
+          <li>Red‑team ethical failure scenarios.</li>
+        </ul>
+      </article>
+      <article class="role" data-role="policy">
+        <span class="tag">Policy</span>
+        <h3>Policy Advisor</h3>
+        <p class="subtle">Translates design into governance.</p>
+        <ul>
+          <li>Legal constraints (e.g., data protection laws).</li>
+          <li>Accountability map (owner/approver/monitor).</li>
+          <li>Deployment SOP & audit schedule.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <h2>Process</h2>
+    <div class="grid two">
+      <div class="card">
+        <h3>Timeline</h3>
+        <div class="timeline" id="timeline">
+          <div class="step">
+            <h4>Step 1 — Team & Roles</h4>
+            <small>Assign roles; agree norms and conflict protocol.</small>
+            <div class="check"><input type="checkbox"> <label>We assigned roles and set norms.</label></div>
+          </div>
+          <div class="step">
+            <h4>Step 2 — Choose Case</h4>
+            <small>Select disaster and define stakeholders.</small>
+            <div class="check"><input type="checkbox"> <label>We chose a case and mapped stakeholders.</label></div>
+          </div>
+          <div class="step">
+            <h4>Step 3 — Design Draft</h4>
+            <small>Model concept, data plan, risk analysis.</small>
+            <div class="check"><input type="checkbox"> <label>Draft completed and shared for feedback.</label></div>
+          </div>
+          <div class="step">
+            <h4>Step 4 — Peer Review</h4>
+            <small>Exchange with another team and revise.</small>
+            <div class="check"><input type="checkbox"> <label>Peer feedback integrated.</label></div>
+          </div>
+          <div class="step">
+            <h4>Step 5 — Final Briefing</h4>
+            <small>Deliverables submitted; live briefing rehearsed.</small>
+            <div class="check"><input type="checkbox"> <label>Final files submitted & briefing rehearsed.</label></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Differentiation & Support</h3>
+        <ul>
+          <li><strong>Tiered depth:</strong> choose basic/advanced fairness tests; optional calibration/shift detection extensions.</li>
+          <li><strong>Flexible products:</strong> slides or paper for dossier; infographic add‑on for community brief.</li>
+          <li><strong>Scaffolds:</strong> sentence stems for policy brief; evaluation checklists; sample risk table.</li>
+          <li><strong>Extensions:</strong> ablation study, what‑if simulations, red‑team drill.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESOURCES -->
+  <section id="resources">
+    <h2>Resources</h2>
+    <div class="grid two">
+      <div class="card">
+        <div class="res-item">
+          <div>
+            <p><strong>UN AI Ethics Recommendations</strong><br><span class="subtle">Policy guidance and principles.</span></p>
+            <a href="https://www.un.org/en/ai-and-ethics" target="_blank" rel="noopener">un.org/en/ai-and-ethics</a>
+          </div>
+          <button class="btn copy" data-copy="https://www.un.org/en/ai-and-ethics">Copy</button>
+        </div>
+        <div class="res-item">
+          <div>
+            <p><strong>Google Responsible AI Practices</strong><br><span class="subtle">Applied fairness & safety guidance.</span></p>
+            <a href="https://ai.google/responsibilities/responsible-ai-practices/" target="_blank" rel="noopener">ai.google/responsibilities</a>
+          </div>
+          <button class="btn copy" data-copy="https://ai.google/responsibilities/responsible-ai-practices/">Copy</button>
+        </div>
+        <div class="res-item">
+          <div>
+            <p><strong>Stanford Encyclopedia: Ethics of AI</strong><br><span class="subtle">Peer‑reviewed reference.</span></p>
+            <a href="https://plato.stanford.edu/entries/ethics-ai/" target="_blank" rel="noopener">plato.stanford.edu</a>
+          </div>
+          <button class="btn copy" data-copy="https://plato.stanford.edu/entries/ethics-ai/">Copy</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="res-item">
+          <div>
+            <p><strong>AI for Disaster Response</strong><br><span class="subtle">Use-cases & pitfalls.</span></p>
+            <a href="https://ai.googleblog.com/2020/09/ai-for-disaster-response.html" target="_blank" rel="noopener">Google AI Blog</a>
+          </div>
+          <button class="btn copy" data-copy="https://ai.googleblog.com/2020/09/ai-for-disaster-response.html">Copy</button>
+        </div>
+        <div class="res-item">
+          <div>
+            <p><strong>Bias in AI Systems (Nature)</strong><br><span class="subtle">Empirical disparities & methods.</span></p>
+            <a href="https://www.nature.com/articles/s42256-020-0188-7" target="_blank" rel="noopener">nature.com</a>
+          </div>
+          <button class="btn copy" data-copy="https://www.nature.com/articles/s42256-020-0188-7">Copy</button>
+        </div>
+        <div class="res-item">
+          <div>
+            <p><strong>UDL Guidelines</strong><br><span class="subtle">Differentiate content & products.</span></p>
+            <a href="http://udlguidelines.cast.org/" target="_blank" rel="noopener">udlguidelines.cast.org</a>
+          </div>
+          <button class="btn copy" data-copy="http://udlguidelines.cast.org/">Copy</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVALUATION -->
+  <section id="evaluation">
+    <h2>Evaluation</h2>
+    <div class="card">
+      <p class="subtle">Enter scores (0–4) and the calculator will total by weights.</p>
+      <div style="overflow-x:auto">
+      <table id="rubric">
+        <thead>
+          <tr>
+            <th>Criterion</th>
+            <th>Descriptor</th>
+            <th>Weight</th>
+            <th>Score (0–4)</th>
+            <th>Weighted</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-w="0.20">
+            <td>Scientific Rigor</td>
+            <td class="subtle">Clear objective, appropriate data/metrics, uncertainty stated.</td>
+            <td>20%</td>
+            <td><input class="score" type="number" min="0" max="4" step="1" value="0"></td>
+            <td class="wscore">0.00</td>
+          </tr>
+          <tr data-w="0.20">
+            <td>Ethical Framework</td>
+            <td class="subtle">Bias testing, privacy plan, community impact.</td>
+            <td>20%</td>
+            <td><input class="score" type="number" min="0" max="4" step="1" value="0"></td>
+            <td class="wscore">0.00</td>
+          </tr>
+          <tr data-w="0.15">
+            <td>Use of Real Data</td>
+            <td class="subtle">Provenance, limitations, fit for purpose.</td>
+            <td>15%</td>
+            <td><input class="score" type="number" min="0" max="4" step="1" value="0"></td>
+            <td class="wscore">0.00</td>
+          </tr>
+          <tr data-w="0.15">
+            <td>Collaboration</td>
+            <td class="subtle">Role accountability, peer review, versioning.</td>
+            <td>15%</td>
+            <td><input class="score" type="number" min="0" max="4" step="1" value="0"></td>
+            <td class="wscore">0.00</td>
+          </tr>
+          <tr data-w="0.15">
+            <td>Communication</td>
+            <td class="subtle">Clarity of dossier, policy brief, live briefing.</td>
+            <td>15%</td>
+            <td><input class="score" type="number" min="0" max="4" step="1" value="0"></td>
+            <td class="wscore">0.00</td>
+          </tr>
+          <tr data-w="0.15">
+            <td>Reflection</td>
+            <td class="subtle">Limits identified, next steps, ethical trade‑offs.</td>
+            <td>15%</td>
+            <td><input class="score" type="number" min="0" max="4" step="1" value="0"></td>
+            <td class="wscore">0.00</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="4" class="total">Total (out of 4.0)</td>
+            <td class="total" id="total">0.00</td>
+          </tr>
+        </tfoot>
+      </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONCLUSION -->
+  <section id="conclusion">
+    <h2>Conclusion</h2>
+    <div class="card">
+      <p>You’ve confronted a central question for 21st‑century STEM: how to pair innovation with responsibility. Your team’s design is a draft for real‑world deployment—refine it with new evidence, community feedback, and ongoing audits.</p>
+      <p class="subtle">Exit ticket prompts: What trade‑off most surprised you? What new data would most improve your design? Who should be accountable for model updates?</p>
+    </div>
+  </section>
+
+  <!-- CREDITS -->
+  <section id="credits">
+    <h2>Credits</h2>
+    <div class="card">
+      <p>Adapted and expanded from standard WebQuest structure (SDSU) with resources curated for ethical AI & disaster response.</p>
+      <ul>
+        <li>CAST (2018). <em>Universal Design for Learning Guidelines</em> — <a href="http://udlguidelines.cast.org/" target="_blank" rel="noopener">udlguidelines.cast.org</a></li>
+        <li>UN. <em>AI Ethics Recommendations</em> — <a href="https://www.un.org/en/ai-and-ethics" target="_blank" rel="noopener">un.org</a></li>
+        <li>Google AI Blog (2020). <em>AI for Disaster Response</em> — <a href="https://ai.googleblog.com/2020/09/ai-for-disaster-response.html" target="_blank" rel="noopener">ai.googleblog.com</a></li>
+        <li>Stanford Encyclopedia of Philosophy. <em>Ethics of AI</em> — <a href="https://plato.stanford.edu/entries/ethics-ai/" target="_blank" rel="noopener">plato.stanford.edu</a></li>
+        <li>Nature (2020). <em>Disparities in AI Systems</em> — <a href="https://www.nature.com/articles/s42256-020-0188-7" target="_blank" rel="noopener">nature.com</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2025 — Charles Dorner — <span class="subtle">AI in Crisis WebQuest</span></div>
+  </div>
+</footer>
+
+<script>
+  // Sticky tabs active state
+  const tabs = document.querySelectorAll('nav .tab');
+  const sections = [...document.querySelectorAll('main section')];
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        tabs.forEach(t=>t.classList.toggle('active', t.getAttribute('href') === '#' + e.target.id));
+      }
+    });
+  }, {root:null, rootMargin:'-50% 0px -40% 0px', threshold:0});
+  sections.forEach(s=>io.observe(s));
+
+  // Print and export
+  document.getElementById('printBtn').addEventListener('click', ()=>window.print());
+
+  // Export: package minimal JSON state + page HTML (client-side)
+  document.getElementById('exportBtn').addEventListener('click', async ()=>{
+    const zipParts = [
+      {name:'README.txt', content:'AI in Crisis WebQuest — export of single-file site. Open index.html in a browser.'},
+      {name:'index.html', content:document.documentElement.outerHTML}
+    ];
+    // Minimal zip generator (no compression): create a Blob from joined files separated by markers
+    const blob = new Blob(zipParts.map(p => new Blob([`--- ${p.name} ---\n`, p.content, '\n'])), {type:'application/octet-stream'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'ai-in-crisis-webquest.zip';
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+  });
+
+  // Copy buttons
+  document.querySelectorAll('.copy').forEach(btn=>{
+    btn.addEventListener('click', async ()=>{
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy);
+        btn.textContent = 'Copied';
+        setTimeout(()=>btn.textContent='Copy', 1200);
+      } catch {
+        alert('Copy failed — select and copy manually.');
+      }
+    });
+  });
+
+  // Rubric calculator
+  const calc = () => {
+    let total = 0;
+    document.querySelectorAll('#rubric tbody tr').forEach(tr=>{
+      const w = parseFloat(tr.dataset.w);
+      const s = Math.max(0, Math.min(4, parseFloat(tr.querySelector('.score').value || '0')));
+      const weighted = s * w;
+      tr.querySelector('.wscore').textContent = weighted.toFixed(2);
+      total += weighted;
+    });
+    document.getElementById('total').textContent = total.toFixed(2);
+  };
+  document.querySelectorAll('.score').forEach(i=>i.addEventListener('input', calc));
+  calc();
+</script>
+</body>
+</html>
